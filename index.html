@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adhoc Tech Company Bootcamp</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f2f2f2;
+        }
+
+        header {
+            background: #20232a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .ceo {
+            font-size: 18px;
+            color: #58a6ff;
+        }
+
+        section {
+            background: white;
+            margin: 20px auto;
+            padding: 20px;
+            width: 80%;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        .team ul {
+            line-height: 1.8;
+        }
+
+        .projects label {
+            display: block;
+            margin: 5px 0;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #20232a;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        #result {
+            margin-top: 15px;
+            color: green;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Adhoc Tech Company</h1>
+        <p class="ceo">CEO: Devika Prakruthi</p>
+    </header>
+
+    <section class="team">
+        <h2>Bootcamp Team</h2>
+
+        <p><strong>Team Name:</strong> Adhoc Innovators</p>
+
+        <ul>
+            <li>1. Member One</li>
+            <li>2. Member Two</li>
+            <li>3. Member Three</li>
+            <li>4. Member Four</li>
+            <li>5. Member Five</li>
+            <li>6. Member Six</li>
+        </ul>
+    </section>
+
+    <section class="projects">
+        <h2>Choose Your Bootcamp Project</h2>
+
+        <label><input type="checkbox" value="Virtual Mouse"> Virtual Mouse (AI Hand-Gesture Project)</label>
+        <label><input type="checkbox" value="Fake News Detection"> Fake News Detection (NLP Project)</label>
+        <label><input type="checkbox" value="Face Recognition"> Face Recognition System</label>
+        <label><input type="checkbox" value="E-Commerce Dashboard"> E-Commerce Data Analytics Dashboard</label>
+        <label><input type="checkbox" value="Chatbot System"> Chatbot for College Enquiries</label>
+
+        <button onclick="submitProjects()">Submit</button>
+
+        <p id="result"></p>
+    </section>
+
+    <script>
+        function submitProjects() {
+            const selected = [];
+            const checkboxes = document.querySelectorAll("input[type=checkbox]");
+
+            checkboxes.forEach(cb => {
+                if (cb.checked) selected.push(cb.value);
+            });
+
+            if (selected.length === 0) {
+                document.getElementById("result").innerText = "Select at least one project.";
+                return;
+            }
+
+            document.getElementById("result").innerText =
+                "You selected: " + selected.join(", ");
+        }
+    </script>
+
+</body>
+</html>
